@@ -3,7 +3,10 @@ import 'package:flutter/material.dart';
 import '../../../ble/lw009_ble_client.dart';
 
 Future<void> pushDetailPage(BuildContext context, Widget page) {
-  return Navigator.of(context).push(MaterialPageRoute(builder: (_) => page));
+  FocusManager.instance.primaryFocus?.unfocus();
+  return Navigator.of(context).push(MaterialPageRoute(builder: (_) => page)).whenComplete(() {
+    FocusManager.instance.primaryFocus?.unfocus();
+  });
 }
 
 void showProtocolResultToast(BuildContext context, {required bool ok}) {

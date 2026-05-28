@@ -85,12 +85,13 @@ class _BleSettingsPageState extends State<BleSettingsPage> {
 
   Future<void> _changePassword() async {
     if (!_passwordVerify) return;
-    final password = await showBlePasswordDialog(context: context);
+    FocusManager.instance.primaryFocus?.unfocus();
+    final password = await showBleChangePasswordDialog(context: context);
     if (password == null || !mounted) return;
-    await runWithBleLoading(context, () async {
-      final ok = await widget.session.protocol.writePassword(utf8.encode(password));
-      if (mounted) await saveWithToast(context, () async => ok);
-    });
+    await runWithBleLoading(
+      context,
+      () => widget.session.protocol.writePassword(utf8.encode(password)),
+    );
   }
 
   @override

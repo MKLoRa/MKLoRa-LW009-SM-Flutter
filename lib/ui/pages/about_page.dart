@@ -62,15 +62,16 @@ class AboutPage extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                const SizedBox(height: 45),
+                const SizedBox(height: 100),
                 Image.asset(
                   'assets/images/lw009_ic_logo.png',
-                  width: 120,
-                  height: 120,
+                  width: 110,
+                  height: 110,
+                  fit: BoxFit.contain,
                 ),
                 const SizedBox(height: 15),
                 const Text(
-                  'LW009-SM',
+                  'LW009',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: Color(0xFF888888),

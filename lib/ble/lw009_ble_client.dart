@@ -27,6 +27,7 @@ class Lw009BleClient {
   final Map<String, Completer<List<int>>> _pendingRequests = {};
   final Map<String, List<List<int>>> _packetBuffers = {};
   final _disconnectController = StreamController<Lw009DisconnectEvent>.broadcast();
+  int? _pendingDisconnectType;
   final _slaveNotifyController =
       StreamController<Lw009SlaveNotifyEvent>.broadcast();
   StreamSubscription<BluetoothConnectionState>? _connectionStateSubscription;
@@ -241,10 +242,7 @@ class Lw009BleClient {
 
     if (key == 'disconnect') {
       Lw009ProtocolLogger.logDisconnectNotify(value);
-      final event = Lw009DisconnectEvent.fromNotificationBytes(value);
-      if (event != null) {
-        _disconnectController.add(event);
-      }
+      _pendingDisconnectType = Lw009DisconnectEvent.parseDisconnectType(value);
       return;
     }
 
@@ -396,12 +394,19 @@ class Lw009BleClient {
     _connectionStateSubscription?.cancel();
     _connectionStateSubscription = device.connectionState.listen((state) {
       if (state == BluetoothConnectionState.disconnected) {
-        _disconnectController.add(Lw009DisconnectEvent.generic);
+        final type = _pendingDisconnectType;
+        _pendingDisconnectType = null;
+        if (type != null) {
+          _disconnectController.add(Lw009DisconnectEvent.fromType(type));
+        } else {
+          _disconnectController.add(Lw009DisconnectEvent.generic);
+        }
       }
     });
   }
 
   Future<void> _clearSubscriptions() async {
+    _pendingDisconnectType = null;
     await _connectionStateSubscription?.cancel();
     _connectionStateSubscription = null;
     for (final subscription in _notifySubscriptions.values) {

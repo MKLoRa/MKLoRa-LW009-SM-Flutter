@@ -291,79 +291,112 @@ class ParkingTabState extends State<ParkingTab> {
     super.dispose();
   }
 
+  static const _hintStyle = TextStyle(
+    fontSize: 12,
+    color: Color(0xFF666666),
+    height: 1.2,
+  );
+
   @override
   Widget build(BuildContext context) {
     return ListView(
       padding: const EdgeInsets.all(10),
       children: [
         SettingsCard(
-          child: SettingsLabelRow(
-            label: 'Detection Algorithms',
-            child: BlueValueButton(text: _modes[_modeIndex], onTap: _pickMode),
-          ),
-        ),
-        SettingsCard(
-          child: SettingsLabelRow(
-            label: 'Detection Sensitivity',
-            child: BlueValueButton(
-              text: _sensitivities[_sensitivityIndex],
-              onTap: _pickSensitivity,
-            ),
-          ),
-        ),
-        SettingsCard(
-          child: SettingsNavRow(title: 'No-Parking Calibration', onTap: _calibrate),
-        ),
-        SettingsCard(
-          child: SettingsLabelRow(
-            label: 'Parking Detection Duration',
-            child: SettingsTextField(
-              controller: _durationController,
-              hint: '1~60',
-              maxLength: 2,
-              width: 80,
-              suffix: 's',
-            ),
-          ),
-        ),
-        SettingsCard(
-          child: SettingsLabelRow(
-            label: 'Detection Confirmation Duration',
-            child: SettingsTextField(
-              controller: _confirmDurationController,
-              hint: '1~60',
-              maxLength: 2,
-              width: 80,
-              suffix: 's',
-            ),
-          ),
-        ),
-        SettingsCard(
-          child: SettingsLabelRow(
-            label: 'Parking Data Report',
-            child: BlueValueButton(
-              text: _switches[_parkingReportIndex],
-              onTap: _pickParkingReport,
-            ),
-          ),
-        ),
-        SettingsCard(
-          child: SettingsLabelRow(
-            label: 'Beacon Data Report',
-            child: BlueValueButton(
-              text: _switches[_beaconReportIndex],
-              onTap: _pickBeaconReport,
-            ),
-          ),
-        ),
-        SettingsCard(
-          child: SettingsNavRow(
-            title: 'BLE Filter Setting',
-            onTap: () => Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (_) => PosBleFixPage(session: widget.session),
+          child: Column(
+            children: [
+              SettingsLabelRow(
+                label: 'Detection Alogorithms',
+                child: BlueValueButton(text: _modes[_modeIndex], onTap: _pickMode),
               ),
-            ),
+              const SettingsDivider(),
+              SettingsLabelRow(
+                label: 'Detection Sensitivity',
+                child: BlueValueButton(
+                  text: _sensitivities[_sensitivityIndex],
+                  onTap: _pickSensitivity,
+                ),
+              ),
+            ],
+          ),
+        ),
+        SettingsCard(
+          child: Column(
+            children: [
+              SettingsLabelRow(
+                label: 'Parking Detection Cycle',
+                child: SettingsTextField(
+                  controller: _durationController,
+                  hint: '1-60',
+                  maxLength: 2,
+                  width: 80,
+                  suffix: 's',
+                ),
+              ),
+              const SettingsDivider(),
+              SettingsLabelRow(
+                label: 'Detection Confirmation Duration',
+                child: SettingsTextField(
+                  controller: _confirmDurationController,
+                  hint: '1-60',
+                  maxLength: 2,
+                  width: 80,
+                  suffix: 's',
+                ),
+              ),
+            ],
+          ),
+        ),
+        SettingsCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SettingsLabelRow(
+                label: 'No Parking Calibration',
+                child: BlueValueButton(text: 'Calibra', onTap: _calibrate),
+              ),
+              const SizedBox(height: 10),
+              const Text(
+                '*Please ensure that there is no obstruction above the device and the parking space before \'No Parking Calibration\'..',
+                style: _hintStyle,
+              ),
+            ],
+          ),
+        ),
+        SettingsCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SettingsLabelRow(
+                label: 'Bluetooth Beacon Report Switch',
+                child: BlueValueButton(
+                  text: _switches[_beaconReportIndex],
+                  onTap: _pickBeaconReport,
+                ),
+              ),
+              const SettingsDivider(),
+              SettingsLabelRow(
+                label: 'Independent Parking Data Report',
+                child: BlueValueButton(
+                  text: _switches[_parkingReportIndex],
+                  onTap: _pickParkingReport,
+                ),
+              ),
+              const SizedBox(height: 5),
+              const Text(
+                '*Beacon data is a separate payload. When \'Bluetooth Beacon Report Switch\' is on, did normal parking data need to be reported separately?',
+                style: _hintStyle,
+              ),
+              const SettingsDivider(),
+              SettingsNavRow(
+                title: 'Bluetooth Filter Settings',
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => PosBleFixPage(session: widget.session),
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
       ],

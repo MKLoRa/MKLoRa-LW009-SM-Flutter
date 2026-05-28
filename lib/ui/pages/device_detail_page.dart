@@ -90,8 +90,9 @@ class _DeviceDetailPageState extends State<DeviceDetailPage> {
     forceHideBleLoading();
     await showCommonConfirmDialog(
       context: context,
+      title: event.title,
       message: event.message,
-      confirmText: 'OK',
+      confirmText: event.confirmText,
       actionColor: BleScanViewModel.titleBarColor,
       barrierDismissible: false,
       showCancel: false,

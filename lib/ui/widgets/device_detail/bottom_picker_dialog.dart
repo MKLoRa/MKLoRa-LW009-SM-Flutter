@@ -7,6 +7,7 @@ Future<int?> showBottomPicker({
   required List<String> options,
   required int selectedIndex,
 }) {
+  FocusManager.instance.primaryFocus?.unfocus();
   return showModalBottomSheet<int>(
     context: context,
     builder: (context) {
@@ -34,5 +35,7 @@ Future<int?> showBottomPicker({
         ),
       );
     },
-  );
+  ).whenComplete(() {
+    FocusManager.instance.primaryFocus?.unfocus();
+  });
 }
